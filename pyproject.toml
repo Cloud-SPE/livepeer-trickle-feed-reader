@@ -1,0 +1,21 @@
+[project]
+name = "livepeer-trickle-feed-reader"
+version = "0.1.0"
+description = "Capture and segment Livepeer trickle feeds"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "requests>=2.32.5",
+]
+
+# This is the important part for 'uv run start'
+[project.scripts]
+start = "livepeer_trickle_reader.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Tells the build tool to look in the src directory
+[tool.hatch.build.targets.wheel]
+packages = ["src/livepeer_trickle_reader"]
